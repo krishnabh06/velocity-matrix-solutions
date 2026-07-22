@@ -1,0 +1,177 @@
+{
+  "aesthetic": "dell-1996-inspired",
+  "layout_archetype": "split-screen",
+  "design_reference": "dell-1996",
+  "fonts": {
+    "display": {
+      "family": "Times New Roman",
+      "weights": [
+        600,
+        700,
+        800
+      ]
+    },
+    "body": {
+      "family": "Times New Roman",
+      "weights": [
+        400,
+        500,
+        600
+      ]
+    }
+  },
+  "tokens": {
+    "colors": {
+      "accent": "#0000ee",
+      "bg": "#ffffff",
+      "primary": "#e91d2a",
+      "scheme": "light",
+      "secondary": "#e91d2a",
+      "text": "#000000"
+    },
+    "typography": {
+      "bodyFont": "Times New Roman",
+      "displayFont": "Times New Roman",
+      "fontFamily": "Oswald, Bebas Neue, Impact, Liberation Mono (fallback: sans-serif)",
+      "fontType": "sans-serif"
+    },
+    "radii": {
+      "default": "12px (chunky, not soft)",
+      "full": "9999px",
+      "lg": "1rem",
+      "sm": "0.25rem"
+    },
+    "shadows": {
+      "default": "strong drop-shadows, well-defined",
+      "lg": "0 8px 24px rgba(0,0,0,0.2)",
+      "md": "0 4px 12px rgba(0,0,0,0.15)",
+      "sm": "0 1px 3px rgba(0,0,0,0.1)"
+    },
+    "spacing": {
+      "2xl": "6rem",
+      "lg": "2rem",
+      "md": "1rem",
+      "sm": "0.5rem",
+      "xl": "4rem",
+      "xs": "0.25rem"
+    }
+  },
+  "shared_components": [
+    {
+      "name": "Header",
+      "path": "src/components/Header.jsx",
+      "purpose": "Site navigation and brand identity. Remains visible at top on scroll.",
+      "props": []
+    },
+    {
+      "name": "HeroSection",
+      "path": "src/components/HeroSection.jsx",
+      "purpose": "Core brand message, first impression and free week offer.",
+      "props": []
+    },
+    {
+      "name": "WODTicker",
+      "path": "src/components/WODTicker.jsx",
+      "purpose": "Live updating display of the daily Workout of the Day.",
+      "props": []
+    },
+    {
+      "name": "ClassScheduleSection",
+      "path": "src/components/ClassScheduleSection.jsx",
+      "purpose": "Display class timings and instantly visible pricing info.",
+      "props": []
+    },
+    {
+      "name": "CoachProfilesSection",
+      "path": "src/components/CoachProfilesSection.jsx",
+      "purpose": "Showcase certified coaching team with trust-building credentials.",
+      "props": []
+    },
+    {
+      "name": "EventsCalendarSection",
+      "path": "src/components/EventsCalendarSection.jsx",
+      "purpose": "Show upcoming gym and community events; build sense of involvement.",
+      "props": []
+    },
+    {
+      "name": "MemberGallerySection",
+      "path": "src/components/MemberGallerySection.jsx",
+      "purpose": "Show real community, break the polished stock-image look; boosts authenticity.",
+      "props": []
+    },
+    {
+      "name": "FreeTrialFormSection",
+      "path": "src/components/FreeTrialFormSection.jsx",
+      "purpose": "Capture leads for free week trials. Primary CTA for the page.",
+      "props": []
+    },
+    {
+      "name": "Footer",
+      "path": "src/components/Footer.jsx",
+      "purpose": "Provides essential gym info and navigation, anchors industrial theme.",
+      "props": []
+    }
+  ],
+  "pages": [
+    {
+      "name": "Home",
+      "route": "/",
+      "file": "src/pages/Home.jsx",
+      "uses": [
+        "Header",
+        "HeroSection",
+        "WODTicker",
+        "ClassScheduleSection",
+        "CoachProfilesSection",
+        "EventsCalendarSection",
+        "MemberGallerySection",
+        "FreeTrialFormSection",
+        "Footer"
+      ],
+      "layout_plan": [
+        {
+          "section": "hero",
+          "composition": "50/50 split hero — left column: headline, subhead, CTAs; right column: product visual/mockup/illustration. Asymmetric, never centered."
+        },
+        {
+          "section": "feature-rows",
+          "composition": "Alternating split rows: each feature is a 50/50 text|image row, with the image side flipping every row."
+        },
+        {
+          "section": "metrics",
+          "composition": "Three-up stat band with large numerals and small labels."
+        },
+        {
+          "section": "testimonial",
+          "composition": "Single large pull-quote on a contrasting surface, portrait/logo to one side."
+        },
+        {
+          "section": "cta",
+          "composition": "Split CTA: persuasive text on the left, action (button or inline form) on the right."
+        }
+      ]
+    }
+  ],
+  "nav_links": [
+    {
+      "label": "Home",
+      "route": "/"
+    },
+    {
+      "label": "Start Free Trial",
+      "route": "#free-trial"
+    }
+  ],
+  "footer_links": [
+    {
+      "label": "Home",
+      "route": "/"
+    },
+    {
+      "label": "Start Free Trial",
+      "route": "#free-trial"
+    }
+  ],
+  "auth_pattern": "none",
+  "notes": "TYPOGRAPHY (from the dell-1996 design system — use these EXACT family stacks as the CSS font-family; apply via inline style fontFamily or a Tailwind arbitrary value): display \"Times New Roman\" for headings/hero, body \"Times New Roman\" for body/labels. These are proprietary/system fonts — do NOT add a Google Fonts \u003clink\u003e; the system fallback baked into the stack is intentional and correct. Never substitute a serif.\n\nDesign DNA: Raw Industrial — Charcoal, Concrete, Safety Yellow, All Bold Sans/Musto/Monospace, No Glass. Heavy use of gritty/concrete textures, black drop shadows, and blocky outlined elements. Everything feels weighty and lived-in.. Animation: gritty fade-in, ticker scrolls, card hover bounces. Interaction: quick tactile bounce, hard hover accent flashes. Color scheme: dark.\n\nLAYOUT ARCHETYPE: split-screen — build each page from its layout_plan; do NOT collapse into a centered hero followed by a uniform 3-card grid and footer. A card grid, if used, is at most ONE section among differently-composed sections.\n\nREFERENCE DESIGN SYSTEM: dell-1996 — this is THIS project's design system. USE its palette (tokens.colors above are taken from it) and its font stacks. DISTILL its component treatments (buttons, cards, nav), type scale + tracking, spacing rhythm, and depth/shadow system, and match its level of polish. Do NOT fall back to generic defaults (raw Tailwind gray text, #3B82F6 blue, system fonts) or invent an unrelated purple/dark theme. Brief follows:\n\n---\nversion: alpha\nname: Dell 1996 Inspired\ndescription: An inspired interpretation of Dell.com's 1996 design language — a catalog-era enterprise web design built around a literal black page frame, vivid flat color-block \"ribbon cards\" tinted in sage, salmon, periwinkle, sky, peach and lime, chunky Helvetica-Black display titles, Times Roman body copy, and an entire visual vocabulary of pre-Photoshop hand-cut GIF stickers (NEW! bursts, award seals, beveled product photos).\n\ncolors:\n  primary: \"#e91d2a\"\n  on-primary: \"#ffffff\"\n  canvas: \"#ffffff\"\n  surface: \"#ffffff\"\n  ink: \"#000000\"\n  frame-ink: \"#000000\"\n  yellow-sticker: \"#fcc20f\"\n  purple-stripe: \"#6a26a4\"\n  link: \"#0000ee\"\n\n  # Ribbon-card tint family (one per product line)\n  tint-olive: \"#8e8a25\"\n  tint-sage: \"#b3bd95\"\n  tint-salmon: \"#d77a7a\"\n  tint-peach: \"#e6915d\"\n  tint-lime: \"#c0d4a7\"\n  tint-sky: \"#9ab6c8\"\n  tint-steel: \"#a5b8c0\"\n  tint-periwinkle: \"#8c9ae0\"\n\ntypography:\n  display:\n    fontFamily: Arial Black\n    fontSize: 36px\n    fontWeight: 900\n    lineHeight: 1.0\n    letterSpacing: 0\n  heading-1:\n    fontFamily: Arial Black\n    fontSize: 24px\n    fontWeight: 900\n    lineHeight: 1.05\n    letterSpacing: 0\n  heading-2:\n    fontFamily: Helvetica\n    fontSize: 16px\n    fontWeight: 700\n    lineHeight: 1.2\n    letterSpacing: 0\n  heading-3:\n    fontFamily: Helvetica\n    fontSize: 14px\n    fontWeight: 700\n    lineHeight: 1.2\n    letterSpacing: 0\n  body:\n    fontFamily: Times New Roman\n    fontSize: 14px\n    fontWeight: 400\n    lineHeight: 1.4\n    letterSpacing: 0\n  body-sm:\n    fontFamily: Times New Roman\n    fontSize: 12px\n    fontWeight: 400\n    lineHeight: 1.4\n    letterSpacing: 0\n  caption:\n    fontFamily: Times New Roman\n    fontSize: 11px\n    fontWeight: 400\n    lineHeight: 1.35\n    letterSpacing: 0\n  button:\n    fontFamily: Helvetica\n    fontSize: 12px\n    fontWeight: 700\n    lineHeight: 1.0\n    letterSpacing: 0\n  link:\n    fontFamily: Times New Roman\n    fontSize: 14px\n    fontWeight: 400\n    lineHeight: 1.4\n    letterSpacing: 0\n  ui-label:\n    fontFamily: Helvetica\n    fontSize: 12px\n    fontWeight: 700\n    lineHeight: 1.0\n    letterSpacing: 0\n\nrounded:\n  none: 0px\n  full: 9999px\n\nspacing:\n  xxs: 2px\n  xs: 4px\n  s: 6px\n  sm: 8px\n  m: 10px\n  md: 12px\n  lg: 16px\n  xl: 20px\n  xxl: 24px\n  section-sm: 32px\n  section: 40px\n  section-lg: 48px\n\ncomponents:\n  # ─── Brand-native components ───\n  page-frame:\n    backgroundColor: \"{colors.frame-ink}\"\n    textColor: \"{colors.canvas}\"\n    rounded: \"{rounded.none}\"\n    padding: 8px\n\n  top-banner:\n    backgroundColor: \"{colors.frame-ink}\"\n    textColor: \"{colors.canvas}\"\n    typography: \"{typography.heading-2}\"\n    rounded: \"{rounded.none}\"\n    padding: 12px 16px\n\n  section-eyebrow-olive:\n    backgroundColor: \"{colors.tint-olive}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.display}\"\n    rounded: \"{rounded.none}\"\n    padding: 24px 16px\n\n  section-eyebrow-salmon:\n    backgroundColor: \"{colors.tint-salmon}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.display}\"\n    rounded: \"{rounded.none}\"\n    padding: 24px 16px\n\n  ribbon-card-title:\n    backgroundColor: \"{colors.canvas}\"\n    textColor: \"{colors.ink}\"\n    borderColor: \"{colors.frame-ink}\"\n    typography: \"{typography.heading-3}\"\n    rounded: \"{rounded.none}\"\n    padding: 6px 12px\n\n  ribbon-card-body-sage:\n    backgroundColor: \"{colors.tint-sage}\"\n    textColor: \"{colors.ink}\"\n    borderColor: \"{colors.frame-ink}\"\n    typography: \"{typography.body}\"\n    rounded: \"{rounded.none}\"\n    padding: 12px 16px\n\n  ribbon-card-body-salmon:\n    backgroundColor: \"{colors.tint-salmon}\"\n    textColor: \"{colors.ink}\"\n    borderColor: \"{colors.frame-ink}\"\n    typography: \"{typography.body}\"\n    rounded: \"{rounded.none}\"\n    padding: 12px 16px\n\n  ribbon-card-body-peach:\n    backgroundColor: \"{colors.tint-peach}\"\n    textColor: \"{colors.ink}\"\n    borderColor: \"{colors.frame-ink}\"\n    typography: \"{typography.body}\"\n    rounded: \"{rounded.none}\"\n    padding: 12px 16px\n\n  ribbon-card-body-lime:\n    backgroundColor: \"{colors.tint-lime}\"\n    textColor: \"{colors.ink}\"\n    borderColor: \"{colors.frame-ink}\"\n    typography: \"{typography.body}\"\n    rounded: \"{rounded.none}\"\n    padding: 12px 16px\n\n  ribbon-card-body-sky:\n    backgroundColor: \"{colors.tint-sky}\"\n    textColor: \"{colors.ink}\"\n    borderColor: \"{colors.frame-ink}\"\n    typography: \"{typography.body}\"\n    rounded: \"{rounded.none}\"\n    padding: 12px 16px\n\n  ribbon-card-body-steel:\n    backgroundColor: \"{colors.tint-steel}\"\n    textColor: \"{colors.ink}\"\n    borderColor: \"{colors.frame-ink}\"\n    typography: \"{typography.body}\"\n    rounded: \"{rounded.none}\"\n    padding: 12px 16px\n\n  ribbon-card-body-periwinkle:\n    backgroundColor: \"{colors.tint-periwinkle}\"\n    textColor: \"{colors.ink}\"\n    borderColor: \"{colors.frame-ink}\"\n    typography: \"{typography.body}\"\n    rounded: \"{rounded.none}\"\n    padding: 12px 16px\n\n  cta-block-red:\n    backgroundColor: \"{colors.primary}\"\n    textColor: \"{colors.on-primary}\"\n    borderColor: \"{colors.frame-ink}\"\n    typography: \"{typography.body}\"\n    rounded: \"{rounded.none}\"\n    padding: 16px\n\n  phone-callout:\n    backgroundColor: \"{colors.frame-ink}\"\n    textColor: \"{colors.primary}\"\n    typography: \"{typography.heading-2}\"\n    rounded: \"{rounded.none}\"\n    padding: 4px 8px\n\n  buy-a-dell-sticker:\n    backgroundColor: \"{colors.yellow-sticker}\"\n    textColor: \"{colors.ink}\"\n    borderColor: \"{colors.frame-ink}\"\n    typography: \"{typography.button}\"\n    rounded: \"{rounded.none}\"\n    padding: 4px 8px\n\n  new-burst-sticker:\n    backgroundColor: \"{colors.yellow-sticker}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.button}\"\n    rounded: \"{rounded.none}\"\n    padding: 4px 8px\n\n  cert-seal:\n    backgroundColor: \"{colors.primary}\"\n    textColor: \"{colors.canvas}\"\n    typography: \"{typography.button}\"\n    rounded: \"{rounded.full}\"\n    size: 64px\n\n  icon-label-nav:\n    backgroundColor: \"{colors.canvas}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.ui-label}\"\n    rounded: \"{rounded.none}\"\n    padding: 8px\n\n  text-input:\n    backgroundColor: \"{colors.canvas}\"\n    textColor: \"{colors.ink}\"\n    borderColor: \"{colors.frame-ink}\"\n    typography: \"{typography.body}\"\n    rounded: \"{rounded.none}\"\n    padding: 4px 6px\n\n  button-primary:\n    backgroundColor: \"{colors.frame-ink}\"\n    textColor: \"{colors.on-primary}\"\n    borderColor: \"{colors.frame-ink}\"\n    typography: \"{typography.button}\"\n    rounded: \"{rounded.none}\"\n    padding: 6px 16px\n\n  button-secondary:\n    backgroundColor: \"{colors.canvas}\"\n    textColor: \"{colors.ink}\"\n    borderColor: \"{colors.frame-ink}\"\n    typography: \"{typography.button}\"\n    rounded: \"{rounded.none}\"\n    padding: 6px 16px\n\n  button-text-link:\n    backgroundColor: \"{colors.canvas}\"\n    textColor: \"{colors.link}\"\n    typography: \"{typography.link}\"\n    rounded: \"{rounded.none}\"\n\n  footer-band:\n    backgroundColor: \"{colors.canvas}\"\n    textColor: \"{colors.ink}\"\n    borderColor: \"{\n…(brief truncated)\n"
+}

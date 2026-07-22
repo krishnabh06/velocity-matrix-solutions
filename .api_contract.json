@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "method": "GET",
+      "path": "/api/wod/latest",
+      "auth": false,
+      "purpose": "Retrieve the latest or daily Workout of the Day (WOD) for the ticker section.",
+      "request_body": "",
+      "response": "{ \"date\": \"string (ISO date)\", \"title\": \"string\", \"description\": \"string\" }"
+    },
+    {
+      "method": "GET",
+      "path": "/api/class-schedule",
+      "auth": false,
+      "purpose": "Retrieve the class schedule, including types, times, and pricing for drop-in and monthly memberships.",
+      "request_body": "",
+      "response": "{ \"classes\": [{ \"name\": \"string\", \"description\": \"string\", \"days\": [\"string\"], \"start_time\": \"string\", \"end_time\": \"string\", \"drop_in_price\": \"decimal\", \"monthly_price\": \"decimal\" }] }"
+    },
+    {
+      "method": "GET",
+      "path": "/api/coaches",
+      "auth": false,
+      "purpose": "List all certified coaches with bios, certs, and profile images.",
+      "request_body": "",
+      "response": "{ \"coaches\": [{ \"name\": \"string\", \"bio\": \"string\", \"certifications\": [\"string\"], \"profile_image_url\": \"string\" }] }"
+    },
+    {
+      "method": "GET",
+      "path": "/api/events/upcoming",
+      "auth": false,
+      "purpose": "Fetch upcoming community events for the calendar section.",
+      "request_body": "",
+      "response": "{ \"events\": [{ \"id\": \"uuid\", \"title\": \"string\", \"date\": \"string (ISO date)\", \"description\": \"string\", \"location\": \"string\" }] }"
+    },
+    {
+      "method": "GET",
+      "path": "/api/gallery",
+      "auth": false,
+      "purpose": "Get gallery member photo URLs and captions.",
+      "request_body": "",
+      "response": "{ \"images\": [{ \"url\": \"string\", \"caption\": \"string\" }] }"
+    },
+    {
+      "method": "POST",
+      "path": "/api/trial-signups",
+      "auth": false,
+      "purpose": "Accept 'Free Trial' form signups with contact details.",
+      "request_body": "{ \"name\": \"string\", \"email\": \"string\", \"phone\": \"string\", \"goal\": \"string\", \"preferred_start\": \"string (ISO date)\" }",
+      "response": "{ \"status\": \"success\" }"
+    }
+  ]
+}
